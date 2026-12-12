@@ -21,9 +21,15 @@ import ESPCar from "@/components/projects-templates/esp-car"
 import AuthoSec from "@/components/projects-templates/authosec"
 import NeonBeats from "@/components/projects-templates/neon-beats"
 import CampusCast from "@/components/projects-templates/campuscast"
+import PiyushWani from "@/components/projects-templates/piyush-wani"
+import MixtapeClub from "@/components/projects-templates/mixtape-club"
+import TheCreativeUnit from "@/components/projects-templates/the-creative-unit"
 
 const templates: Record<string, React.ComponentType> = {
+    "the-creative-unit": TheCreativeUnit,
+    "mixtape-club": MixtapeClub,
     "campuscast": CampusCast,
+    "piyush-wani": PiyushWani,
     "fuelshield": FuelShield,
     "sanjivani": Sanjivani,
     "sanjivani-v2": SanjivaniV2,

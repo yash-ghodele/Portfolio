@@ -2,6 +2,57 @@ import { ProjectMetadata } from "./types"
 
 export const STATIC_PROJECTS: { slug: string; metadata: ProjectMetadata }[] = [
   {
+    slug: "the-creative-unit",
+    metadata: {
+      title: "The Creative Unit (TCU) — Agency Digital Platform",
+      subtitle: "Full Stack & Creative Agency Platform",
+      image: "/images/projects/the-creative-unit/01-home.png",
+      iconName: "Globe",
+      description: "Production agency platform for The Creative Unit (TCU) built with Next.js 16, React 19, Tailwind CSS v4, Motion, and OpenNext Cloudflare Workers — featuring fail-safe n8n + WhatsApp lead pipelines, 8 service routes, 6 client case studies, and 4 creative divisions.",
+      stats: "Next.js 16 + CF Workers | n8n + WhatsApp Fail-Safe",
+      tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Cloudflare Workers", "n8n", "Zod"],
+      color: "from-orange-900/40",
+      demoLink: "https://thecreativeunit.in/",
+      codeLink: "https://github.com/thecreativeunitinfo-cmd/TCU",
+      publishedAt: "2026-12-08",
+      content: []
+    }
+  },
+  {
+    slug: "piyush-wani",
+    metadata: {
+      title: "Piyush Wani — Scientific Editorial Portfolio",
+      subtitle: "Full Stack & Editorial Web",
+      image: "/images/projects/piyush-wani.png",
+      iconName: "Globe",
+      description: "Scientific editorial academic and professional portfolio engineered for B.Pharm researcher Piyush Wani using Next.js 16, Tailwind CSS v4, Radix UI, and Framer Motion.",
+      stats: "Next.js 16 + Tailwind v4 | SSG + Dynamic OG",
+      tech: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Framer Motion", "Radix UI"],
+      color: "from-teal-900/40",
+      demoLink: "https://piyush-wani.vercel.app/",
+      codeLink: "https://github.com/yash-ghodele/Piyush-Wani",
+      publishedAt: "2026-12-07",
+      content: []
+    }
+  },
+  {
+    slug: "mixtape-club",
+    metadata: {
+      title: "Mixtape Club — Live Music & Culture Collective",
+      subtitle: "Full Stack & Community Platform",
+      image: "/images/projects/mixtape-club/01-home.png",
+      iconName: "Globe",
+      description: "Independent live music collective, RSVP ticketing, artist onboarding, and Firebase RBAC Admin CMS built for Chhatrapati Sambhajinagar's open-mic and jam community.",
+      stats: "Next.js 16 + Firebase RBAC | Turnstile + Resend",
+      tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "Firebase", "Cloudflare Turnstile", "Resend"],
+      color: "from-amber-900/40",
+      demoLink: "https://mixtapeclub.pages.dev/",
+      codeLink: "https://github.com/yash-ghodele/MixtapeClub",
+      publishedAt: "2026-12-05",
+      content: []
+    }
+  },
+  {
     slug: "campuscast",
     metadata: {
       title: "CampusCast - WhatsApp Digital Notice Board OS",

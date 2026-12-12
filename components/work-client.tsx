@@ -8,7 +8,7 @@ import { ArrowUpRight, Cpu, Globe, Shield, Terminal, ChevronRight } from "lucide
 import { Badge } from "@/components/ui/badge"
 import { ProjectMetadata } from "@/lib/types"
 
-const FILTER_TABS = ["All", "IoT / Embedded", "Web / Full-Stack", "Industrial"] as const
+const FILTER_TABS = ["All", "IoT / Embedded", "Web / Full-Stack"] as const
 type FilterTab = typeof FILTER_TABS[number]
 
 interface WorkClientProps {
@@ -20,8 +20,6 @@ const categoryMap: Record<string, FilterTab> = {
   Embedded: "IoT / Embedded",
   "Web App": "Web / Full-Stack",
   "Full Stack": "Web / Full-Stack",
-  Industrial: "Industrial",
-  Dashboard: "Industrial",
 }
 
 function getCategory(metadata: ProjectMetadata): FilterTab {
@@ -120,13 +118,13 @@ export default function WorkClient({ projects }: WorkClientProps) {
             </span>
             <div className="h-px w-16 bg-white/10" />
           </div>
-          <h1 className="text-6xl md:text-8xl font-black tracking-tight text-white mb-5 leading-none">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-white mb-5 leading-none">
             Projects &amp;{" "}
             <span className="text-primary">Case Studies</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-            IoT fleet systems, manufacturing dashboards, full-stack platforms, and embedded
-            engineering — shipped in production across Chhatrapati Sambhajinagar&apos;s industrial ecosystem.
+            Agency &amp; community platforms, WhatsApp-driven campus signage, fintech protocols, and embedded
+            IoT telemetry — shipped in production from Chhatrapati Sambhajinagar.
           </p>
         </motion.div>
 
@@ -137,19 +135,28 @@ export default function WorkClient({ projects }: WorkClientProps) {
           transition={{ duration: 0.4, delay: 0.1 }}
           className="flex flex-wrap gap-2 mb-12"
         >
-          {FILTER_TABS.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActive(tab)}
-              className={`px-4 py-2 rounded-full text-sm font-medium border transition-all duration-300 ${
-                active === tab
-                  ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/20"
-                  : "border-white/10 text-muted-foreground hover:border-white/20 hover:text-white bg-transparent"
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
+          {FILTER_TABS.map((tab) => {
+            const count =
+              tab === "All"
+                ? projects.length
+                : projects.filter((p) => getCategory(p.metadata) === tab).length
+            return (
+              <button
+                key={tab}
+                onClick={() => setActive(tab)}
+                className={`px-4 py-2 rounded-full text-sm font-medium border transition-all duration-300 inline-flex items-center gap-2 ${
+                  active === tab
+                    ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/20"
+                    : "border-white/10 text-muted-foreground hover:border-white/20 hover:text-white bg-transparent"
+                }`}
+              >
+                <span>{tab}</span>
+                <span className={`text-xs font-mono ${active === tab ? "opacity-80" : "opacity-50"}`}>
+                  {count}
+                </span>
+              </button>
+            )
+          })}
         </motion.div>
 
         {/* Projects Grid */}
