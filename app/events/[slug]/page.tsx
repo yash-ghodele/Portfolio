@@ -5,13 +5,16 @@ import { ArrowLeft, Calendar, MapPin, CheckCircle2, Trophy, Target, BarChart3, S
 import { EventClientFeatures } from '@/components/event-client-features'
 import { notFound } from 'next/navigation'
 import { ContentRenderer } from '@/components/ui/content-renderer'
+import { SITE_URL } from '@/lib/utils'
 import React from "react"
 
 // Import custom templates — one file per event slug
 import InnoHack from "@/components/event-templates/innohack"
+import InnoHack2 from "@/components/event-templates/innohack-2"
 import SpicMacayVirasat from "@/components/event-templates/spic-macay-virasat"
 
 const templates: Record<string, React.ComponentType> = {
+    "innohack-2": InnoHack2,
     "innohack": InnoHack,
     "spic-macay-virasat": SpicMacayVirasat,
 }
@@ -28,12 +31,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const event = await getEvent(slug)
     if (!event) return
 
-    const { title, subtitle, summary, image, skills } = event
+    const { title, subtitle, summary, image, imageAlt, imageWidth, imageHeight, skills, keywords } = event
+    const resolvedAlt = imageAlt || title
+    const resolvedWidth = imageWidth || 1200
+    const resolvedHeight = imageHeight || 630
 
     return {
         title,
         description: subtitle || summary,
-        keywords: skills ? [...skills, "Yash Ghodele", "Event Head", "Hackathon Organizer"] : ["Yash Ghodele", "Hackathon Organizer"],
+        keywords: Array.from(new Set([
+            ...(keywords || []),
+            ...(skills || []),
+            "Yash Ghodele",
+            "Event Head",
+            "Hackathon Organizer",
+        ])),
         authors: [{ name: "Yash Ghodele" }],
         robots: {
             index: true,
@@ -49,9 +61,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         openGraph: {
             title,
             description: summary,
-            url: `https://yash-ghodele.pages.dev/events/${slug}`,
+            url: `${SITE_URL}/events/${slug}`,
             siteName: "Yash Ghodele Portfolio",
-            images: [{ url: image || "/placeholder.jpg", width: 1200, height: 630, alt: title }],
+            images: [{ url: image || "/placeholder.jpg", width: resolvedWidth, height: resolvedHeight, alt: resolvedAlt }],
             locale: "en_US",
             type: "article",
         },
@@ -59,11 +71,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             card: "summary_large_image",
             title,
             description: summary,
-            images: [image || "/placeholder.jpg"],
+            images: [{ url: image || "/placeholder.jpg", alt: resolvedAlt }],
             creator: "@why_be_yashhh",
         },
         alternates: {
-            canonical: `https://yash-ghodele.pages.dev/events/${slug}`,
+            canonical: `${SITE_URL}/events/${slug}`,
         },
     }
 }
@@ -73,16 +85,35 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
     const event = await getEvent(slug)
     if (!event) notFound()
 
+    const imageUrl = event.image ? `${SITE_URL}${event.image}` : undefined
+    const imageAlt = event.imageAlt || event.title
+
     const jsonLd = {
         "@context": "https://schema.org",
         "@graph": [
+            ...(imageUrl ? [{
+                "@type": "ImageObject",
+                "@id": `${SITE_URL}/events/${slug}#primaryimage`,
+                "contentUrl": imageUrl,
+                "url": imageUrl,
+                "name": `${event.title} Event Banner`,
+                "caption": event.imageCaption || event.summary,
+                "description": imageAlt,
+                "width": event.imageWidth || 1200,
+                "height": event.imageHeight || 630,
+                "encodingFormat": event.image.toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg",
+                "representativeOfPage": true,
+                "creator": { "@type": "Person", "name": "Yash Ghodele", "url": SITE_URL },
+                "copyrightHolder": { "@type": "Person", "name": "Yash Ghodele", "url": SITE_URL }
+            }] : []),
             {
                 "@type": "Event",
-                "@id": `https://yash-ghodele.pages.dev/events/${slug}#event`,
+                "@id": `${SITE_URL}/events/${slug}#event`,
                 "name": event.title,
                 "description": event.summary,
-                "image": event.image ? `https://yash-ghodele.pages.dev${event.image}` : undefined,
-                "startDate": event.date,
+                "image": imageUrl ? { "@id": `${SITE_URL}/events/${slug}#primaryimage` } : undefined,
+                "startDate": event.isoStartDate || event.date,
+                ...(event.isoEndDate ? { "endDate": event.isoEndDate } : {}),
                 "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
                 "eventStatus": "https://schema.org/EventScheduled",
                 "location": {
@@ -90,7 +121,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
                     "name": event.location || "Chhatrapati Sambhajinagar",
                     "address": {
                         "@type": "PostalAddress",
-                        "addressLocality": "Chhatrapati Sambhajinagar",
+                        "addressLocality": event.location?.includes("Pune") ? "Pune" : "Chhatrapati Sambhajinagar",
                         "addressRegion": "Maharashtra",
                         "addressCountry": "IN"
                     }
@@ -98,7 +129,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
                 "organizer": {
                     "@type": "Person",
                     "name": "Yash Ghodele",
-                    "url": "https://yash-ghodele.pages.dev"
+                    "url": SITE_URL
                 },
                 "performer": {
                     "@type": "Person",
@@ -106,15 +137,24 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
                 },
                 "isPartOf": {
                     "@type": "WebSite",
-                    "@id": "https://yash-ghodele.pages.dev/#website"
+                    "@id": `${SITE_URL}/#website`
                 }
+            },
+            {
+                "@type": "WebPage",
+                "@id": `${SITE_URL}/events/${slug}`,
+                "url": `${SITE_URL}/events/${slug}`,
+                "name": event.title,
+                "description": event.summary,
+                ...(imageUrl ? { "primaryImageOfPage": { "@id": `${SITE_URL}/events/${slug}#primaryimage` } } : {}),
+                "isPartOf": { "@id": `${SITE_URL}/#website` }
             },
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yash-ghodele.pages.dev" },
-                    { "@type": "ListItem", "position": 2, "name": "Events", "item": "https://yash-ghodele.pages.dev/events" },
-                    { "@type": "ListItem", "position": 3, "name": event.title, "item": `https://yash-ghodele.pages.dev/events/${slug}` }
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
+                    { "@type": "ListItem", "position": 2, "name": "Events", "item": `${SITE_URL}/events` },
+                    { "@type": "ListItem", "position": 3, "name": event.title, "item": `${SITE_URL}/events/${slug}` }
                 ]
             }
         ]

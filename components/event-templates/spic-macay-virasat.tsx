@@ -223,7 +223,7 @@ export default function SpicMacayVirasat() {
                     <div className="absolute inset-0 overflow-hidden">
                         <Image
                             src={event.image}
-                            alt={event.title}
+                            alt="SPIC MACAY Virasat 2024 Bansuri Concert featuring Pt. Ronu Majumdar at MIT College of Engineering and Sudamwadi"
                             fill
                             className="object-cover object-center opacity-45 scale-105 transition-transform duration-1000"
                             priority

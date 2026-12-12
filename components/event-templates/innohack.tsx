@@ -144,7 +144,7 @@ export default function InnoHack() {
                     <div className="absolute inset-0 overflow-hidden">
                         <Image
                             src={event.image}
-                            alt={event.title}
+                            alt="InnoHack 2025 Robotics and AI Hackathon at CSMSS College of Engineering, Chhatrapati Sambhajinagar — BotBuddies, NexTech Minds, and S2P Robotics"
                             fill
                             className="object-cover object-center opacity-45 scale-105 transition-transform duration-1000"
                             priority

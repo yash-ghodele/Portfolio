@@ -2,14 +2,117 @@ import { EventMetadata } from "./types"
 
 export const STATIC_EVENTS: { slug: string; metadata: EventMetadata }[] = [
   {
+    "slug": "innohack-2",
+    "metadata": {
+      "title": "InnoHack 2.0",
+      "role": "Executive Head & Event Coordinator",
+      "date": "30–31 July 2025",
+      "isoStartDate": "2025-07-30",
+      "isoEndDate": "2025-07-31",
+      "attendees": "1,000+ Participants",
+      "summary": "National-level hackathon hosted at VIT Pune by BotBuddies Community in association with NexTech Minds, S2P Robotics Pvt. Ltd., VIT Pune, and MLSC VIT Pune — bringing together 250+ teams and 1,000+ overall reported participants across 6 technology domains.",
+      "image": "/images/events/innohack-2.jpg",
+      "imageAlt": "InnoHack 2.0 national-level hackathon at VIT Pune — BotBuddies, NexTech Minds, S2P Robotics, and Vishwakarma Institutes event poster banner",
+      "imageCaption": "InnoHack 2.0 (30–31 July 2025, VIT Pune): 250+ teams, 1,000+ participants, organized by BotBuddies in association with VIT Pune, NexTech Minds, S2P Robotics Pvt. Ltd., and MLSC VIT Pune.",
+      "imageWidth": 3840,
+      "imageHeight": 2160,
+      "keywords": [
+        "InnoHack 2.0",
+        "InnoHack VIT Pune",
+        "BotBuddies Hackathon",
+        "VIT Pune Hackathon 2025",
+        "NexTech Minds",
+        "S2P Robotics",
+        "MLSC VIT Pune",
+        "Yash Ghodele"
+      ],
+      "metrics": [
+        "250+ competing teams",
+        "1,000+ participants (800+ Day 1)",
+        "Top 20 paid internships",
+        "₹25,000 1st place (noCodeBroCode)"
+      ],
+      "skills": [
+        "National-Scale Operations",
+        "Institutional Partnerships",
+        "Judging Frameworks",
+        "Mentor Onboarding",
+        "Team Coordination",
+        "Logistics & Registration Ops"
+      ],
+      "subtitle": "National-Level Hackathon at Vishwakarma Institute of Technology (VIT), Pune",
+      "location": "VIT Pune, Maharashtra",
+      "verified": true,
+      "accentColor": 215,
+      "content": [
+        {
+          "type": "p",
+          "text": "InnoHack 2.0 was a national-level hackathon hosted at **Vishwakarma Institute of Technology (VIT), Pune**, organized by **BotBuddies Community** in association with **NexTech Minds**, **S2P Robotics Pvt. Ltd.**, **VIT Pune**, and **Microsoft Learn Student Club (MLSC), VIT Pune**."
+        },
+        {
+          "type": "highlight",
+          "text": "250+ Competing Teams · 800+ Day 1 Innovators · 1,000+ Overall Reported Participants"
+        },
+        {
+          "type": "h3",
+          "text": "Two-Stage Format & Timeline"
+        },
+        {
+          "type": "p",
+          "text": "Open to teams of **1–4 members** (including solo participation), the hackathon ran from registration closure on **24 July 2025** and **Round 1 Online Idea Screening (25–27 July 2025)** into **Round 2 On-Ground Development (30–31 July 2025)** at VIT Pune, concluding with final presentations and prize distribution on **31 July 2025**."
+        },
+        {
+          "type": "gridConfig",
+          "cols": 3,
+          "items": [
+            {
+              "title": "Robotics, AI & IoT",
+              "description": "Intelligent automation, machine learning, connected devices, sensors, and embedded systems."
+            },
+            {
+              "title": "Web & Mobile Dev",
+              "description": "Full-stack web platforms, Android apps, and user-centric software applications."
+            },
+            {
+              "title": "Cybersecurity & Open Innovation",
+              "description": "Security, privacy, decentralized blockchain systems, and open real-world problem solving."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Role & Verified Outcomes"
+        },
+        {
+          "type": "p",
+          "text": "Serving as **Executive Head – BotBuddies Community** and **Event Coordinator – InnoHack 2.0**, I led coordination across mentor onboarding, judging frameworks, registrations, team coordination, and institutional execution. According to **MLSC VIT Pune** and **VIT Pune's departmental bulletin**, the top 20 teams received exclusive paid internship opportunities and **Team noCodeBroCode** won first place with a **₹25,000** cash prize."
+        }
+      ]
+    }
+  },
+  {
     "slug": "innohack",
     "metadata": {
       "title": "InnoHack",
       "role": "Executive Head",
       "date": "4th & 5th June 2025",
+      "isoStartDate": "2025-06-04",
+      "isoEndDate": "2025-06-05",
       "attendees": "200+ Participants",
       "summary": "Orchestrated Chhatrapati Sambhajinagar's largest student-led hackathon with 200+ participants, focusing on automation and innovation.",
       "image": "/images/events/innohack.JPG",
+      "imageAlt": "InnoHack 2025 Robotics and AI Hackathon at CSMSS College of Engineering, Chhatrapati Sambhajinagar — BotBuddies, NexTech Minds, and S2P Robotics",
+      "imageCaption": "InnoHack 2025 (4–5 June 2025, CSMSS College of Engineering, Chhatrapati Sambhajinagar): 50 teams and 200+ participants across Robotics, AI & ML, and Web Dev tracks.",
+      "imageWidth": 3840,
+      "imageHeight": 2160,
+      "keywords": [
+        "InnoHack",
+        "InnoHack 2025",
+        "BotBuddies CSMSS Hackathon",
+        "CSMSS Chhatrapati Sambhajinagar Hackathon",
+        "Robotics and AI Hackathon",
+        "Yash Ghodele"
+      ],
       "metrics": [
         "200+ participants",
         "50 teams",
@@ -109,9 +212,21 @@ export const STATIC_EVENTS: { slug: string; metadata: EventMetadata }[] = [
       "title": "SPIC MACAY's Virasat'24",
       "role": "Head of Hospitality",
       "date": "February 2024",
+      "isoStartDate": "2024-02-14",
+      "isoEndDate": "2024-02-15",
       "attendees": "MIT College & Rural Schools",
       "summary": "Managed high-stakes hospitality and logistics for Pandit Ronu Majumdar, ensuring a seamless cultural experience across urban and rural venues.",
       "image": "/images/events/spic-macay.jpg",
+      "imageAlt": "SPIC MACAY Virasat 2024 Bansuri Concert featuring Pt. Ronu Majumdar at MIT College of Engineering and Sudamwadi",
+      "imageCaption": "SPIC MACAY Virasat 2024 (14–15 February 2024): Classical bansuri concert series by Pt. Ronu Majumdar across Chhatrapati Sambhajinagar and Sudamwadi.",
+      "imageWidth": 1200,
+      "imageHeight": 630,
+      "keywords": [
+        "SPIC MACAY Virasat 2024",
+        "Pandit Ronu Majumdar",
+        "MIT College Chhatrapati Sambhajinagar",
+        "Yash Ghodele Hospitality"
+      ],
       "metrics": [
         "Bansuri Concert",
         "Rural Outreach",

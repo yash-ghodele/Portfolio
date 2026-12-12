@@ -2,14 +2,13 @@ import { getEvents } from "@/lib/fetch"
 // import EventsTimeline from '@/components/events-timeline'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowUpRight, Users, Target, Mic, Globe, BarChart, Handshake, Sparkles, Zap, Calendar, MapPin, CheckCircle2 } from 'lucide-react'
+import { ArrowUpRight, Users, Target, Mic, Globe, BarChart, Handshake, Zap, CheckCircle2 } from 'lucide-react'
 import { Badge } from "@/components/ui/badge"
-import { AnimatedCounter } from "@/components/ui/animated-counter"
-import { RevealOnScroll, StaggerContainer, StaggerItem } from "@/components/ui/reveal-on-scroll"
+import { RevealOnScroll } from "@/components/ui/reveal-on-scroll"
 import { EventMetadata } from "@/lib/types"
 import HeroNetwork from "@/components/ui/hero-network"
 import Footer from "@/components/footer"
-import { motion } from "framer-motion"
+import { SITE_URL, parseHumanDate } from "@/lib/utils"
 
 type CommunityEvent = {
     slug: string
@@ -18,30 +17,23 @@ type CommunityEvent = {
 
 export const metadata = {
     title: 'Events & Community | Yash Ghodele',
-    description: 'Chronicle of community building, hackathon leadership, and cultural festival coordination. Executive Head at BotBuddies and InnoHack organizer.',
-    alternates: { canonical: "https://yash-ghodele.pages.dev/events" },
+    description: 'Event leadership chronicle by Yash Ghodele: InnoHack 2.0 at VIT Pune (250+ teams, 1,000+ participants), InnoHack 2025 at CSMSS, BotBuddies Community, Mixtape Club, and SPIC MACAY Virasat 2024.',
+    alternates: { canonical: `${SITE_URL}/events` },
     openGraph: {
-        title: "Events | Yash Ghodele",
-        description: "Community building and event leadership — InnoHack, BotBuddies, and SPIC MACAY.",
-        url: "https://yash-ghodele.pages.dev/events",
+        title: "Events & Community | Yash Ghodele",
+        description: "National hackathons (InnoHack 2.0 at VIT Pune, InnoHack 2025), BotBuddies Community, and SPIC MACAY Virasat 2024.",
+        url: `${SITE_URL}/events`,
         siteName: "Yash Ghodele Portfolio",
-        images: [{ url: "/images/hero/yash-ghodele.jpg", width: 1200, height: 630, alt: "Events" }],
+        images: [{ url: "/images/events/innohack-2.jpg", width: 3840, height: 2160, alt: "InnoHack 2.0 National-Level Hackathon at VIT Pune" }],
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Events | Yash Ghodele",
-        description: "Leading communities through industrial-scale hackathons and cultural festivals.",
-        images: ["/images/hero/yash-ghodele.jpg"],
+        title: "Events & Community | Yash Ghodele",
+        description: "Leading national hackathons (InnoHack 2.0 at VIT Pune) and cultural showcases.",
+        images: ["/images/events/innohack-2.jpg"],
     },
 }
-
-const STATS = [
-    { number: "5+", label: "Signature Events", icon: Zap },
-    { number: "500+", label: "Participants", icon: Users },
-    { number: "25+", label: "Partners", icon: Handshake },
-    { number: "₹50k+", label: "Capital", icon: Target },
-]
 
 const CORE_SKILLS = [
     {
@@ -84,11 +76,58 @@ const CORE_SKILLS = [
 
 export default async function EventsPage() {
     const events: CommunityEvent[] = (await getEvents()).sort((a: CommunityEvent, b: CommunityEvent) => {
-        return new Date(b.metadata.date).getTime() - new Date(a.metadata.date).getTime()
+        const aDate = parseHumanDate(a.metadata.isoStartDate || a.metadata.date).getTime()
+        const bDate = parseHumanDate(b.metadata.isoStartDate || b.metadata.date).getTime()
+        return bDate - aDate
     })
+
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": `${SITE_URL}/events#collection`,
+                "name": "Events & Community Leadership — Yash Ghodele",
+                "url": `${SITE_URL}/events`,
+                "description": metadata.description,
+                "isPartOf": { "@id": `${SITE_URL}/#website` },
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "itemListElement": events.map((ev, idx) => ({
+                        "@type": "ListItem",
+                        "position": idx + 1,
+                        "url": `${SITE_URL}/events/${ev.slug}`,
+                        "name": ev.metadata.title,
+                        "image": {
+                            "@type": "ImageObject",
+                            "contentUrl": `${SITE_URL}${ev.metadata.image}`,
+                            "url": `${SITE_URL}${ev.metadata.image}`,
+                            "name": `${ev.metadata.title} Event Poster`,
+                            "caption": ev.metadata.imageCaption || ev.metadata.summary,
+                            "description": ev.metadata.imageAlt || ev.metadata.summary,
+                            "width": ev.metadata.imageWidth || 3840,
+                            "height": ev.metadata.imageHeight || 2160,
+                            "creator": { "@type": "Person", "name": "Yash Ghodele" }
+                        }
+                    }))
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
+                    { "@type": "ListItem", "position": 2, "name": "Events", "item": `${SITE_URL}/events` }
+                ]
+            }
+        ]
+    }
 
     return (
         <div className="min-h-screen bg-zinc-950 text-white selection:bg-violet-500/30 selection:text-violet-100 font-sans antialiased overflow-x-hidden">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             
             {/* Background Grid/Network (Following Stack skeleton) */}
             <div className="fixed inset-0 z-0 pointer-events-none">
@@ -96,57 +135,42 @@ export default async function EventsPage() {
             </div>
 
             <main className="relative z-10 pt-28 pb-32">
-                <div className="max-w-6xl mx-auto px-6 md:px-10">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
                     
-                    {/* ── Header (Following Stack skeleton) ── */}
-                    <RevealOnScroll className="mb-20">
+                    {/* ── Header ── */}
+                    <RevealOnScroll className="mb-16">
                         <div className="flex items-center gap-3 mb-6">
                             <span className="text-xs font-mono tracking-[0.25em] uppercase text-muted-foreground">{"// Events"}</span>
                             <div className="h-px w-16 bg-white/10" />
                         </div>
-                        <h1 className="text-5xl md:text-7xl font-black tracking-tight leading-none mb-6">
+                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight leading-none mb-6">
                             Designing Experience —<br />
                             <span className="text-primary">Leading Communities.</span>
                         </h1>
                         <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-                            From industrial-scale hackathons to curated cultural showcases, I bridge the gap between vision and execution through system-driven leadership.
+                            From national-scale hackathons at VIT Pune and CSMSS to classical cultural showcases and live music collectives, bridging vision and on-ground execution through structured operations.
                         </p>
                     </RevealOnScroll>
 
-                    {/* ── Stats Scoreboard (Following Stack's card-like structure) ── */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-24">
-                        {STATS.map((stat, i) => (
-                            <RevealOnScroll key={i} delay={i * 0.05}>
-                                <div className="p-6 rounded-2xl border border-white/5 bg-white/[0.02] hover:border-primary/30 transition-all duration-300 group">
-                                    <div className="flex items-center gap-3 mb-4">
-                                        <stat.icon className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                                        <span className="text-[10px] uppercase tracking-widest font-mono text-muted-foreground">{stat.label}</span>
-                                    </div>
-                                    <div className="text-3xl md:text-4xl font-black text-white">
-                                        <AnimatedCounter target={stat.number} />
-                                    </div>
-                                </div>
-                            </RevealOnScroll>
-                        ))}
-                    </div>
-
                     {/* ── Main Collection ── */}
-                    <div className="mb-32">
-                        <div className="flex items-center justify-between mb-12">
+                    <div className="mb-28">
+                        <div className="flex items-center justify-between mb-10">
                             <h2 className="text-2xl font-bold tracking-tight">Signature Highlights</h2>
                             <div className="h-px flex-1 mx-8 bg-white/5 hidden md:block" />
-                            <span className="text-xs font-mono text-muted-foreground">{events.length} ARCHIVED_POSTS</span>
+                            <span className="text-xs font-mono text-muted-foreground">{events.length} FEATURED EVENTS</span>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
                             {events.map((event, index) => (
                                 <RevealOnScroll key={event.slug} delay={index * 0.1}>
                                     <Link href={`/events/${event.slug}`} className="group block">
                                         <div className="relative aspect-video rounded-2xl overflow-hidden bg-zinc-900 border border-white/10 group-hover:border-primary/40 transition-all duration-500 mb-6">
                                             <Image
                                                 src={event.metadata.image || "/placeholder.jpg"}
-                                                alt={event.metadata.title}
+                                                alt={event.metadata.imageAlt || event.metadata.title}
                                                 fill
+                                                sizes="(max-width: 768px) 100vw, 50vw"
+                                                priority={index < 2}
                                                 className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100"
                                             />
                                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
@@ -222,7 +246,7 @@ export default async function EventsPage() {
                             <span className="text-primary">impactful?</span>
                         </h2>
                         <div className="flex flex-wrap justify-center gap-4">
-                            <Link href="#contact" className="px-8 py-3 bg-white text-black rounded-full font-bold hover:bg-zinc-200 transition-all">
+                            <Link href="/#contact" className="px-8 py-3 bg-white text-black rounded-full font-bold hover:bg-zinc-200 transition-all">
                                 Get in Touch
                             </Link>
                             <Link href="/resume.pdf" target="_blank" className="px-8 py-3 border border-white/10 hover:bg-white/5 rounded-full font-bold transition-all">
