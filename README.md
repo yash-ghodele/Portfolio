@@ -1,110 +1,111 @@
-# Yash Ghodele — Portfolio V3
+# Yash Ghodele — Portfolio
 
 <div align="center">
   <img src="public/logo.svg" alt="Yash Ghodele | Portfolio" width="180" />
 </div>
 
-> **Engineering Meets Art.** A modern digital engineering portfolio built to showcase full-stack web applications, IoT embedded systems, fintech security protocols, and event production systems.
+> **Engineering Meets Art.** A static-exported Next.js 16 portfolio showcasing full-stack web platforms, IoT telemetry, AI diagnostics, and large-scale technical & cultural event operations from Chhatrapati Sambhajinagar, Maharashtra.
 
 [![Next.js 16](https://img.shields.io/badge/Next.js-16.2-black.svg)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue.svg)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-cyan.svg)](https://tailwindcss.com/)
+[![React 19](https://img.shields.io/badge/React-19.2-149eca.svg)](https://react.dev/)
+[![TypeScript 5](https://img.shields.io/badge/TypeScript-5-blue.svg)](https://www.typescriptlang.org/)
+[![Tailwind CSS 3.4](https://img.shields.io/badge/Tailwind-3.4-cyan.svg)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
 
-## ⚡ Flagship Systems & Engineering Portfolio
+## Flagship Systems & Work (`/work`)
 
-### 🛡️ 1. AuthoSec — Fintech Security & Dual-QR Protocol
-* **Domain**: Cryptographic Payment Security & Identity Authentication
-* **Architecture**: Next.js 15, Prisma ORM, Supabase PostgreSQL, AWS SNS SMS OTP, AES-256 GCM, Expo Mobile
-* **Key Innovations**:
-  * **Dual-QR Handshake Protocol (QR1 → QR2)**: Eliminates replay attacks, static QR swap fraud, and identity spoofing.
-  * **Sub-300ms Core Verification**: Core handshake latency executed under 300ms with 2-4s AWS SNS OTP delivery.
-  * **Peer-Reviewed IEEE Academic Integration**: Complete 66-page IEEE standard report PDF available directly within the interface (`/reports/authosec-academic-report.pdf`).
-
-### ⚙️ 2. Ugam Campus Product Projects
-Commercial & industrial engineering systems developed under the Ugam Campus initiative:
-* **Smart Garbage — Automated Segregation Engine**: Active IR proximity detection, 5-sample analog moisture sampling (A0), and SG90 servo chute routing (20° Wet vs 160° Dry) executed under 50ms.
-* **ESP Car — Wi-Fi Telemetry Vehicle**: ESP8266 NodeMCU V3 SoC, L293D dual H-bridge motor driver, and sub-20ms Blynk IoT Virtual Pin socket packet stream controls (`V0`–`V4`).
-
-### ⛽ 3. FuelShield — IoT Fuel Theft & Fleet Telemetry
-* **Domain**: Heavy Fleet Operations & Fluid Telemetry
-* **Tech Stack**: ESP32, MQTT, Firebase Realtime DB, High-Precision Ultrasonic Liquid Level Sensors
-* **Performance**: Sub-second fuel siphoning detection and immediate mobile alert dispatcher.
-
-### 🌿 4. Sanjivani & Sanjivani v2 — Agro-Tech Intelligence
-* **Domain**: Precision Agriculture & Automated Hydroponics
-* **Features**: Environmental sensor matrix, soil NPK analysis, automated fertigation dosing, and crop health diagnostic models.
-
-### 🏢 5. Enterprise B2B Systems & Automation
-* **Smart CRM**: High-throughput automation engine replacing manual spreadsheet bottlenecks with RAM-based ADODB processing for 100k+ B2B leads per session.
-* **WireFlow & LocalMD**: Visual workflow builders and local markdown document processing tools.
+- **The Creative Unit (TCU) — Agency Digital Platform** (`/work/the-creative-unit`): Next.js 16, React 19, Tailwind CSS v4, Motion, fail-safe n8n + WhatsApp lead pipeline, and OpenNext Cloudflare Workers deployment for [thecreativeunit.in](https://thecreativeunit.in/).
+- **Piyush Wani — Scientific Editorial Portfolio** (`/work/piyush-wani`): Next.js 16, Tailwind CSS v4, Radix UI, and Framer Motion academic portfolio with statically prerendered research & internship routes.
+- **Mixtape Club — Live Music & Culture Collective** (`/work/mixtape-club`): Next.js 16, Firebase RBAC Admin CMS, Cloudflare Turnstile, and Resend transactional passes deployed on Cloudflare Pages.
+- **CampusCast — WhatsApp Digital Notice Board OS** (`/work/campuscast`): WhatsApp Cloud API / Twilio webhook campus signage OS synchronizing to Smart TV hallway kiosks in 1.25s mean E2E latency.
+- **AuthoSec — Fintech Security & Dual QR Protocol** (`/work/authosec`): Next.js 15, Prisma ORM, Supabase PostgreSQL, AWS SNS OTP, AES-256 GCM, and Expo Mobile.
+- **FuelShield, Sanjivani 1.0 & 2.0, Smart CRM, LocalMD, Ugam Campus**: Production IoT fuel telemetry, edge MobileNetV2 + Gemini 1.5 crop diagnostics, VBA/ADODB lead automation, local-first Markdown editor, and hardware education systems.
 
 ---
 
-## 🏗️ Architecture & Engineering Design
+## Event & Community Leadership (`/events`)
 
+- **InnoHack 2.0** (`/events/innohack-2`): National-level hackathon at **Vishwakarma Institute of Technology (VIT), Pune** (`30–31 July 2025`), organized by **BotBuddies Community** in association with **NexTech Minds**, **S2P Robotics Pvt. Ltd.**, **VIT Pune**, and **MLSC VIT Pune** (`250+` teams, `800+` innovators on Day 1, `1,000+` overall reported participants, top 20 paid internships, `₹25,000` 1st prize).
+- **InnoHack 2025** (`/events/innohack`): Robotics, AI & Web Dev hackathon at **CSMSS College of Engineering, Chhatrapati Sambhajinagar** (`4–5 June 2025`, `50` teams, `200+` participants, internships worth `₹25,000`).
+- **SPIC MACAY Virasat 2024** (`/events/spic-macay-virasat`): Hospitality & audience operations for classical bansuri maestro **Pt. Ronu Majumdar**, **Pt. Ajeet Pathak**, and **Pt. Kalpesh Sachla** across Chhatrapati Sambhajinagar and Sudamwadi (`14–15 February 2024`).
+
+---
+
+## Public Event Assets & Google Image Indexing
+
+All event card and hero thumbnails are hosted as static public assets under `public/images/events/` (`images: { unoptimized: true }`), exposed via `<image:image>` entries in `app/sitemap.ts`, permitted explicitly for `Googlebot-Image` in `app/robots.ts`, and annotated with `ImageObject` + `Event` JSON-LD on `/events` and `/events/[slug]`:
+
+| Event | Public Asset Path | Resolution | Canonical Route |
+| :--- | :--- | :--- | :--- |
+| **InnoHack 2.0** | `/images/events/innohack-2.jpg` | `3840 × 2160` | [`/events/innohack-2`](https://yash-ghodele.pages.dev/events/innohack-2) |
+| **InnoHack 2025** | `/images/events/innohack.JPG` | `3840 × 2160` | [`/events/innohack`](https://yash-ghodele.pages.dev/events/innohack) |
+| **SPIC MACAY Virasat 2024** | `/images/events/spic-macay.jpg` | `1200 × 630` | [`/events/spic-macay-virasat`](https://yash-ghodele.pages.dev/events/spic-macay-virasat) |
+
+---
+
+## Architecture & Repository Layout
+
+```text
+Portfolio
+├── app/
+│   ├── about/                # About page & chronological timeline
+│   ├── blogs/                # Tile-grid blog hub & SSG articles (/blogs/[slug])
+│   ├── events/               # Events & community leadership (/events/[slug])
+│   ├── stack/                # Hardware & software stack showcase
+│   ├── work/                 # Filterable projects hub & case studies (/work/[slug])
+│   ├── layout.tsx            # Root metadata, Person / WebSite / ItemList JSON-LD
+│   ├── page.tsx              # Home (Hero, BentoGateway, Contact)
+│   ├── robots.ts             # Crawler rules including Googlebot-Image /images/
+│   └── sitemap.ts            # Static XML sitemap with <image:image> annotations
+├── components/
+│   ├── blog-templates/       # Dedicated article components
+│   ├── event-templates/      # Dedicated event recap components
+│   ├── projects-templates/   # Dedicated project showcase components
+│   ├── ui/                   # Reusable Radix / Tailwind UI primitives
+│   ├── footer.tsx            # Site-wide footer navigation & links
+│   └── navbar.tsx            # Floating navigation bar
+├── functions/                # Cloudflare Pages Functions
+├── lib/
+│   ├── events.ts             # Static event entries & SEO image metadata
+│   ├── fetch.ts              # Project, event & post data accessors
+│   ├── journal.ts            # Blog post entries & content blocks
+│   ├── projects.ts           # Static project entries
+│   ├── types.ts              # Shared TypeScript interfaces
+│   └── utils.ts              # SITE_URL, cn(), and parseHumanDate()
+└── public/
+    ├── images/               # Public project, blog, hero & event media assets
+    ├── reports/              # Academic & technical PDF reports
+    ├── _headers              # Cloudflare Pages security & cache headers
+    └── _redirects            # 301 legacy route redirects (/journal -> /blogs, etc.)
 ```
-Portfolio System Architecture
-├── app/                      # Next.js App Router
-│   ├── (home)/               # Landing page with interactive Bento layout
-│   ├── work/                 # Project Hub & Dynamic Template Router (/work/[slug])
-│   ├── events/               # Event Leadership & Hackathon Chronicles
-│   ├── journal/              # Technical Writing & Engineering Essays
-│   ├── stack/                # Interactive Hardware & Software Tech Stack
-│   ├── about/                # Interactive Bio & Timeline Architecture
-│   ├── layout.tsx            # Global metadata, SEO schema & shell
-│   └── sitemap.ts            # Dynamic XML sitemap generator
-├── components/               # UI Design System & Component Library
-│   ├── projects-templates/   # Dedicated custom project case study pages
-│   ├── event-templates/      # Event recap templates (Innohack, Virasat)
-│   └── ui/                   # Primitive design components (Shadcn/Tailwind)
-├── lib/                      # Type-safe static data schemas & metadata stores
-└── public/                   # Media assets, screenshots & PDF academic reports
-```
 
 ---
 
-## 🛠️ Tech Stack & Tooling
+## Local Development & Build
 
-| Layer | Technologies Used |
-| :--- | :--- |
-| **Frontend Core** | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS |
-| **Design System** | Lucide React, Glassmorphism UI, Custom HSL Color Systems |
-| **Motion & FX** | Tailwind CSS Animations, Smooth Scroll Target Anchors |
-| **Embedded & Hardware** | C++, Arduino IDE, ESP32, ESP8266 (NodeMCU), L293D, SG90, Sensors |
-| **Backend & Cloud** | Node.js, Prisma ORM, Supabase PostgreSQL, Firebase, AWS SNS |
-| **Documentation** | IEEE Standard Academic PDF Reports, Architectural Diagrams |
+1. **Install dependencies:**
 
----
-
-## 🏁 Quick Start & Local Execution
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/yash-ghodele/Portfolio.git
-   cd Portfolio
-   ```
-
-2. **Install dependencies**:
    ```bash
    npm install
    ```
 
-3. **Run the development server**:
+2. **Start development server:**
+
    ```bash
    npm run dev
    ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-4. **Build production bundle**:
+3. **Type-check & build static export (`out/`):**
+
    ```bash
+   npx tsc --noEmit
    npm run build
    ```
 
 ---
 
-## 📄 License
+## License
 
 MIT License © 2026 [Yash Ghodele](https://github.com/yash-ghodele).
