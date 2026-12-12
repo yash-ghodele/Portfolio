@@ -10,9 +10,16 @@ export type EventMetadata = {
     title: string
     role: string
     date: string
+    isoStartDate?: string
+    isoEndDate?: string
     attendees: string
     summary: string
     image: string
+    imageAlt?: string
+    imageCaption?: string
+    imageWidth?: number
+    imageHeight?: number
+    keywords?: string[]
     metrics?: string[]
     skills?: string[]
     subtitle?: string
