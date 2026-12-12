@@ -10,10 +10,14 @@ export const metadata: Metadata = {
     absolute: "Yash Ghodele | Portfolio",
   },
   description:
-    "Electronics & Computer Engineering undergraduate from Chhatrapati Sambhajinagar specializing in IoT telemetry, embedded firmware, and modern full-stack web platforms. Coordinated national hackathons with 1,000+ participants.",
+    "Full Stack Developer & Event Head at The Creative Unit (TCU), Founder of Mixtape Club, and ECE undergraduate from Chhatrapati Sambhajinagar specializing in IoT telemetry, Next.js platforms, and national hackathons (InnoHack 2.0).",
 
   keywords: [
     "Yash Ghodele",
+    "The Creative Unit",
+    "TCU",
+    "Mixtape Club",
+    "InnoHack 2.0",
     "Electronics & Computer Engineering",
     "Full Stack Developer",
     "IoT Systems Engineer",
@@ -34,9 +38,9 @@ export const metadata: Metadata = {
   ],
 
   openGraph: {
-    title: "Yash Ghodele | Full Stack Developer & IoT Engineer",
+    title: "Yash Ghodele | Full Stack Developer, IoT Engineer & Event Head",
     description:
-      "Electronics & Computer Engineering developer and project lead from Chhatrapati Sambhajinagar. Bridging hardware, IoT telemetry, and modern full-stack web applications.",
+      "Full Stack Developer & Event Head at The Creative Unit (TCU) and Founder of Mixtape Club. Bridging hardware, IoT telemetry, production web platforms, and large-scale events.",
     url: "https://yash-ghodele.pages.dev",
     siteName: "Yash Ghodele Portfolio",
     images: [
