@@ -64,6 +64,10 @@ export const metadata: Metadata = {
     "Hackathon Organizer",
     "Event Manager",
     "BotBuddies",
+    "The Creative Unit",
+    "TCU",
+    "Mixtape Club",
+    "Kalavihangam",
     "InnoHack",
     "MIT College of Engineering",
     "Aurangabad",
@@ -190,6 +194,14 @@ export default function RootLayout({
         worksFor: [
           {
             "@type": "Organization",
+            name: "The Creative Unit (TCU)"
+          },
+          {
+            "@type": "Organization",
+            name: "Mixtape Club"
+          },
+          {
+            "@type": "Organization",
             name: "Ugam Digital Studio",
             url: "https://ugamdigitalstudio.tech"
           },
@@ -218,17 +230,22 @@ export default function RootLayout({
           "Flutter",
         ],
         award: [
-          "InnoHack 2025 Organizer (200+ participants)",
-          "InnoHack 2.0 Organizer",
-          "Executive Head at BotBuddies",
+          "Full Stack Developer & Event Head at The Creative Unit (TCU)",
+          "Founder & Event Organiser at Mixtape Club",
+          "Executive Head — InnoHack 2025 (BotBuddies, 50+ teams, 250+ participants)",
+          "Executive Head — InnoHack 2.0 (BotBuddies, 250+ teams, 1,000+ participants)",
+          "Executive Head at BotBuddies Community",
           "Event Head at ECESA",
+          "Coordinator at Kalavihangam",
           "SPIC MACAY Virasat 2024 Coordinator"
         ],
         creator: [
+          { "@type": "SoftwareApplication", name: "The Creative Unit (TCU)", url: "https://yash-ghodele.pages.dev/work/the-creative-unit" },
           { "@type": "SoftwareApplication", name: "CampusCast", url: "https://yash-ghodele.pages.dev/work/campuscast" },
+          { "@type": "SoftwareApplication", name: "Mixtape Club", url: "https://yash-ghodele.pages.dev/work/mixtape-club" },
+          { "@type": "SoftwareApplication", name: "Piyush Wani Portfolio", url: "https://yash-ghodele.pages.dev/work/piyush-wani" },
           { "@type": "SoftwareApplication", name: "FuelShield", url: "https://yash-ghodele.pages.dev/work/fuelshield" },
           { "@type": "SoftwareApplication", name: "Sanjivani", url: "https://yash-ghodele.pages.dev/work/sanjivani" },
-          { "@type": "SoftwareApplication", name: "WireFlow", url: "https://yash-ghodele.pages.dev/work/wireflow" },
           { "@type": "SoftwareApplication", name: "LocalMD", url: "https://yash-ghodele.pages.dev/work/localmd" },
           { "@type": "SoftwareApplication", name: "Smart CRM", url: "https://yash-ghodele.pages.dev/work/smart-crm" },
           { "@type": "SoftwareApplication", name: "Ugam Campus Projects", url: "https://yash-ghodele.pages.dev/work/ugam-campus" }
@@ -252,12 +269,14 @@ export default function RootLayout({
         "@type": "ItemList",
         name: "Projects & Work Portfolio",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "CampusCast - WhatsApp Digital Notice Board OS", url: "https://yash-ghodele.pages.dev/work/campuscast" },
-          { "@type": "ListItem", position: 2, name: "FuelShield - IoT Fuel Theft Detection", url: "https://yash-ghodele.pages.dev/work/fuelshield" },
-          { "@type": "ListItem", position: 3, name: "Sanjivani - AI Plant Disease Detection", url: "https://yash-ghodele.pages.dev/work/sanjivani" },
-          { "@type": "ListItem", position: 4, name: "WireFlow - Industrial Manufacturing Dashboard", url: "https://yash-ghodele.pages.dev/work/wireflow" },
-          { "@type": "ListItem", position: 5, name: "LocalMD - Offline Medical Assistant", url: "https://yash-ghodele.pages.dev/work/localmd" },
-          { "@type": "ListItem", position: 6, name: "Smart CRM & Fleet Platform", url: "https://yash-ghodele.pages.dev/work/smart-crm" }
+          { "@type": "ListItem", position: 1, name: "The Creative Unit (TCU) - Agency Digital Platform", url: "https://yash-ghodele.pages.dev/work/the-creative-unit" },
+          { "@type": "ListItem", position: 2, name: "Piyush Wani - Scientific Editorial Portfolio", url: "https://yash-ghodele.pages.dev/work/piyush-wani" },
+          { "@type": "ListItem", position: 3, name: "Mixtape Club - Live Music & Culture Collective", url: "https://yash-ghodele.pages.dev/work/mixtape-club" },
+          { "@type": "ListItem", position: 4, name: "CampusCast - WhatsApp Digital Notice Board OS", url: "https://yash-ghodele.pages.dev/work/campuscast" },
+          { "@type": "ListItem", position: 5, name: "FuelShield - IoT Fuel Theft Detection", url: "https://yash-ghodele.pages.dev/work/fuelshield" },
+          { "@type": "ListItem", position: 6, name: "Sanjivani - AI Plant Disease Detection", url: "https://yash-ghodele.pages.dev/work/sanjivani" },
+          { "@type": "ListItem", position: 7, name: "LocalMD - Local-First Markdown Suite", url: "https://yash-ghodele.pages.dev/work/localmd" },
+          { "@type": "ListItem", position: 8, name: "Smart CRM - Business Automation", url: "https://yash-ghodele.pages.dev/work/smart-crm" }
         ]
       },
       {
@@ -281,8 +300,9 @@ export default function RootLayout({
         "@type": "ItemList",
         name: "Events & Community Leadership",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "InnoHack 2025 - Executive Head", url: "https://yash-ghodele.pages.dev/events/innohack" },
-          { "@type": "ListItem", position: 2, name: "SPIC MACAY Virasat 2024 - Head of Hospitality", url: "https://yash-ghodele.pages.dev/events/spic-macay-virasat" }
+          { "@type": "ListItem", position: 1, name: "InnoHack 2.0 - Executive Head (VIT Pune)", url: "https://yash-ghodele.pages.dev/events/innohack-2" },
+          { "@type": "ListItem", position: 2, name: "InnoHack 2025 - Executive Head", url: "https://yash-ghodele.pages.dev/events/innohack" },
+          { "@type": "ListItem", position: 3, name: "SPIC MACAY Virasat 2024 - Head of Hospitality", url: "https://yash-ghodele.pages.dev/events/spic-macay-virasat" }
         ]
       }
     ]

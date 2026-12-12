@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion"
 import { Github, Linkedin, Instagram, ArrowUp, Mail, MapPin } from "lucide-react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { useCallback, useMemo } from "react"
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -23,10 +23,12 @@ export default function Footer() {
   ]
 
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "Projects", href: "#projects" },
-    { name: "About", href: "#about" },
-    { name: "Contact", href: "#contact" }
+    { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+    { name: "Work", href: "/work" },
+    { name: "Events", href: "/events" },
+    { name: "Blogs", href: "/blogs" },
+    { name: "Contact", href: "/#contact" },
   ]
 
   return (
@@ -89,9 +91,9 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-gray-400 flex flex-col items-center md:items-start">
               {navLinks.map((link) => (
                 <li key={link.name}>
-                  <a href={link.href} className="hover:text-primary transition-colors">
+                  <Link href={link.href} className="hover:text-primary transition-colors">
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
