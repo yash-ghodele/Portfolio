@@ -2,6 +2,7 @@
 
 import { motion, Variants } from "framer-motion"
 import { useState } from "react"
+import { Cpu, Monitor, Cloud, Brain, Code2, Wrench, type LucideIcon } from "lucide-react"
 import HeroNetwork from "@/components/ui/hero-network"
 
 const fadeUp: Variants = {
@@ -14,7 +15,7 @@ const fadeUp: Variants = {
 
 type StackCategory = {
   label: string
-  icon: string
+  icon: LucideIcon
   color: string
   description: string
   items: { name: string; note?: string }[]
@@ -23,7 +24,7 @@ type StackCategory = {
 const STACK: StackCategory[] = [
   {
     label: "Hardware & IoT",
-    icon: "⚡",
+    icon: Cpu,
     color: "border-emerald-500/25 bg-emerald-500/5 hover:border-emerald-500/40",
     description: "Embedded microcontrollers, telemetry & edge sensors",
     items: [
@@ -40,7 +41,7 @@ const STACK: StackCategory[] = [
   },
   {
     label: "Frontend & Mobile",
-    icon: "🖥",
+    icon: Monitor,
     color: "border-blue-500/25 bg-blue-500/5 hover:border-blue-500/40",
     description: "Web apps, dashboards & cross-platform mobile UI",
     items: [
@@ -57,7 +58,7 @@ const STACK: StackCategory[] = [
   },
   {
     label: "Backend, Cloud & Data",
-    icon: "☁",
+    icon: Cloud,
     color: "border-purple-500/25 bg-purple-500/5 hover:border-purple-500/40",
     description: "APIs, real-time sync, databases & edge hosting",
     items: [
@@ -74,7 +75,7 @@ const STACK: StackCategory[] = [
   },
   {
     label: "AI & Computer Vision",
-    icon: "🧠",
+    icon: Brain,
     color: "border-cyan-500/25 bg-cyan-500/5 hover:border-cyan-500/40",
     description: "Edge neural networks & generative LLM pipelines",
     items: [
@@ -88,7 +89,7 @@ const STACK: StackCategory[] = [
   },
   {
     label: "Languages & Enterprise Engines",
-    icon: "{ }",
+    icon: Code2,
     color: "border-amber-500/25 bg-amber-500/5 hover:border-amber-500/40",
     description: "Languages & execution environments used across production",
     items: [
@@ -102,7 +103,7 @@ const STACK: StackCategory[] = [
   },
   {
     label: "Tools & Dev Ecosystem",
-    icon: "🔧",
+    icon: Wrench,
     color: "border-slate-500/25 bg-slate-500/5 hover:border-slate-500/40",
     description: "Toolchain, hardware flashing & design workflow",
     items: [
@@ -152,48 +153,53 @@ export default function StackClient() {
 
         {/* Stack Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          {STACK.map((cat, i) => (
-            <motion.div
-              key={cat.label}
-              custom={i}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeUp}
-              onClick={() => setActive(active === cat.label ? null : cat.label)}
-              className={`p-6 rounded-2xl border transition-all duration-300 cursor-pointer
-                ${cat.color}
-                ${active === cat.label ? "ring-1 ring-primary/30" : ""}`}
-            >
-              {/* Header */}
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  <span className="text-xl">{cat.icon}</span>
-                  <div>
-                    <h3 className="font-bold text-white text-sm">{cat.label}</h3>
-                    <p className="text-xs text-muted-foreground">{cat.description}</p>
+          {STACK.map((cat, i) => {
+            const Icon = cat.icon
+            return (
+              <motion.div
+                key={cat.label}
+                custom={i}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                onClick={() => setActive(active === cat.label ? null : cat.label)}
+                className={`p-6 rounded-2xl border transition-all duration-300 cursor-pointer
+                  ${cat.color}
+                  ${active === cat.label ? "ring-1 ring-primary/30" : ""}`}
+              >
+                {/* Header */}
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/90 flex-shrink-0">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-white text-sm">{cat.label}</h3>
+                      <p className="text-xs text-muted-foreground">{cat.description}</p>
+                    </div>
                   </div>
+                  <span className="text-xs text-muted-foreground/50">{cat.items.length}</span>
                 </div>
-                <span className="text-xs text-muted-foreground/50">{cat.items.length}</span>
-              </div>
 
-              {/* Items */}
-              <div className="flex flex-wrap gap-2">
-                {cat.items.map((item) => (
-                  <div key={item.name} className="group/pill relative">
-                    <span className="px-2.5 py-1 rounded-full text-xs border border-white/8 bg-white/4 text-white/80 hover:text-white hover:border-white/20 transition-colors duration-200 block">
-                      {item.name}
-                    </span>
-                    {item.note && (
-                      <span className="absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded text-[10px] bg-zinc-800 border border-white/10 text-muted-foreground whitespace-nowrap opacity-0 group-hover/pill:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
-                        {item.note}
+                {/* Items */}
+                <div className="flex flex-wrap gap-2">
+                  {cat.items.map((item) => (
+                    <div key={item.name} className="group/pill relative">
+                      <span className="px-2.5 py-1 rounded-full text-xs border border-white/8 bg-white/4 text-white/80 hover:text-white hover:border-white/20 transition-colors duration-200 block">
+                        {item.name}
                       </span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+                      {item.note && (
+                        <span className="absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded text-[10px] bg-zinc-800 border border-white/10 text-muted-foreground whitespace-nowrap opacity-0 group-hover/pill:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                          {item.note}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )
+          })}
         </div>
 
         {/* IoT Pipeline visual strip */}
