@@ -69,6 +69,9 @@ export const metadata: Metadata = {
     "Mixtape Club",
     "Kalavihangam",
     "InnoHack",
+    "InnoHack 2.0",
+    "VIT Pune",
+    "Piyush Wani",
     "MIT College of Engineering",
     "Aurangabad",
     "Chhatrapati Sambhajinagar",
@@ -113,9 +116,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/hero/yash-ghodele.jpg",
-        width: 600,
-        height: 800,
-        alt: "Yash Ghodele - Full Stack Developer & IoT Engineer",
+        width: 572,
+        height: 1024,
+        alt: "Yash Ghodele - Full Stack Developer, IoT Engineer & Event Head",
       },
     ],
   },

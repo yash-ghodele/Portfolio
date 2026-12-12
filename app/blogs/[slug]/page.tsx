@@ -102,19 +102,31 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
 
   const isTech = post.category === "Technical" || post.category === "Engineering"
 
+  const imageUrl = post.image ? `https://yash-ghodele.pages.dev${post.image}` : undefined
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      ...(imageUrl ? [{
+        "@type": "ImageObject",
+        "@id": `https://yash-ghodele.pages.dev/blogs/${post.slug}#primaryimage`,
+        "contentUrl": imageUrl,
+        "url": imageUrl,
+        "name": post.title,
+        "caption": post.excerpt,
+        "representativeOfPage": true,
+        "creator": { "@type": "Person", "name": post.author, "url": "https://yash-ghodele.pages.dev" }
+      }] : []),
       {
         "@type": isTech ? ["TechArticle", "BlogPosting"] : "BlogPosting",
         "@id": `https://yash-ghodele.pages.dev/blogs/${post.slug}#article`,
         "headline": post.title,
         "description": post.excerpt,
-        "image": `https://yash-ghodele.pages.dev${post.image}`,
+        "image": imageUrl ? { "@id": `https://yash-ghodele.pages.dev/blogs/${post.slug}#primaryimage` } : undefined,
         "datePublished": post.date,
         "dateModified": post.date,
         "articleSection": post.category,
-        "keywords": [post.category, post.title, "Yash Ghodele" /*, "Ugam Digital Studio" */],
+        "keywords": [post.category, post.title, "Yash Ghodele"],
         "author": {
           "@type": "Person",
           "name": post.author,
@@ -129,7 +141,11 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
           "@type": "WebSite",
           "@id": "https://yash-ghodele.pages.dev/#website"
         },
-        "mainEntityOfPage": `https://yash-ghodele.pages.dev/blogs/${post.slug}`
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": `https://yash-ghodele.pages.dev/blogs/${post.slug}`,
+          ...(imageUrl ? { "primaryImageOfPage": { "@id": `https://yash-ghodele.pages.dev/blogs/${post.slug}#primaryimage` } } : {})
+        }
       },
       {
         "@type": "BreadcrumbList",

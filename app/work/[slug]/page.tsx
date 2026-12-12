@@ -110,15 +110,28 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
     if (!project) notFound()
 
+    const imageUrl = project.image ? `https://yash-ghodele.pages.dev${project.image}` : undefined
+
     const jsonLd = {
         "@context": "https://schema.org",
         "@graph": [
+            ...(imageUrl ? [{
+                "@type": "ImageObject",
+                "@id": `https://yash-ghodele.pages.dev/work/${slug}#primaryimage`,
+                "contentUrl": imageUrl,
+                "url": imageUrl,
+                "name": project.title,
+                "caption": project.description,
+                "description": `${project.title} — ${project.subtitle}`,
+                "representativeOfPage": true,
+                "creator": { "@type": "Person", "name": "Yash Ghodele", "url": "https://yash-ghodele.pages.dev" }
+            }] : []),
             {
                 "@type": "SoftwareApplication",
                 "@id": `https://yash-ghodele.pages.dev/work/${slug}#software`,
                 "name": project.title,
                 "description": project.description,
-                "image": project.image ? `https://yash-ghodele.pages.dev${project.image}` : undefined,
+                "image": imageUrl ? { "@id": `https://yash-ghodele.pages.dev/work/${slug}#primaryimage` } : undefined,
                 "applicationCategory": "EngineeringApplication",
                 "operatingSystem": "Web, Embedded, Microcontrollers",
                 "keywords": project.tech ? project.tech.join(", ") : undefined,
@@ -141,6 +154,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     "price": "0",
                     "priceCurrency": "USD"
                 }
+            },
+            {
+                "@type": "WebPage",
+                "@id": `https://yash-ghodele.pages.dev/work/${slug}`,
+                "url": `https://yash-ghodele.pages.dev/work/${slug}`,
+                "name": project.title,
+                "description": project.description,
+                ...(imageUrl ? { "primaryImageOfPage": { "@id": `https://yash-ghodele.pages.dev/work/${slug}#primaryimage` } } : {}),
+                "isPartOf": { "@id": "https://yash-ghodele.pages.dev/#website" }
             },
             {
                 "@type": "BreadcrumbList",
