@@ -2,20 +2,12 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence, Variants } from "framer-motion"
-import Link from "next/link"
-import Image from "next/image"
-import { ArrowUpRight, Clock } from "lucide-react"
+import { useRouter } from "next/navigation"
+import ReadingMorphCard, { ReadingScene, ReadingStat } from "@/components/ui/reading-morph-card"
 import { JOURNAL_POSTS, JournalPost } from "@/lib/journal"
 
 const CATEGORIES = ["All", "Insights", "Technical", "Engineering", "Process"] as const
 type Category = typeof CATEGORIES[number]
-
-const CATEGORY_COLORS: Record<JournalPost["category"], string> = {
-  Insights: "text-amber-300 border-amber-500/30 bg-amber-500/15",
-  Technical: "text-blue-300 border-blue-500/30 bg-blue-500/15",
-  Engineering: "text-emerald-300 border-emerald-500/30 bg-emerald-500/15",
-  Process: "text-purple-300 border-purple-500/30 bg-purple-500/15",
-}
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
@@ -26,8 +18,68 @@ const fadeUp: Variants = {
   }),
 }
 
+const BLOG_SCENES: Record<string, ReadingScene[]> = {
+  "shipping-campuscast-in-production": [
+    { src: "/images/journal/shipping-campuscast.jpg", alt: "CampusCast running on a hallway Smart TV kiosk" },
+    { src: "/images/projects/campuscast/02_admin_dashboard.png", alt: "CampusCast production admin dashboard" },
+    { src: "/images/projects/campuscast/03_digital_notice_board_on_screen.png", alt: "Digital notice board display output" },
+  ],
+  "whatsapp-pipelines-research": [
+    { src: "/images/journal/whatsapp-pipelines.jpg", alt: "WhatsApp to dashboard pipeline architecture" },
+    { src: "/images/projects/campuscast/01_whatsapp_notice_submission.png", alt: "WhatsApp notice submission flow" },
+    { src: "/images/projects/campuscast/04_department_wise_notice_display.png", alt: "Department-wise live display" },
+  ],
+  "we-are-all-intellectual-omnivores": [
+    { src: "/images/journal/intellectual-omnivore-main.jpg", alt: "We Are All Intellectual Omnivores cover" },
+    { src: "/images/journal/intellectual-omnivore-middle.png", alt: "Cross-disciplinary exploration notes" },
+  ],
+  "event-failure-patterns": [
+    { src: "/images/journal/event-failure-patterns.png", alt: "Event failure patterns breakdown" },
+    { src: "/images/events/innohack-2.jpg", alt: "InnoHack 2.0 operations floor" },
+    { src: "/images/events/innohack.JPG", alt: "InnoHack event coordination" },
+  ],
+  "hardware-and-software-are-the-same-problem": [
+    { src: "/images/journal/hardware-and-software-are-the-same-problem.jpg", alt: "Hardware and software systems cover" },
+    { src: "/images/journal/hardware-to-web.jpg", alt: "From embedded circuits to web interfaces" },
+  ],
+  "fuelshield-case-study": [
+    { src: "/images/journal/fuelshield.jpg", alt: "FuelShield field deployment in truck yards" },
+    { src: "/images/projects/fuelshield.png", alt: "FuelShield IoT telemetry dashboard" },
+  ],
+  "manufacturing-dashboards-fail": [
+    { src: "/images/journal/wireflow.jpg", alt: "WireFlow industrial floor dashboard" },
+    { src: "/images/projects/wireflow.png", alt: "WireFlow operations interface" },
+  ],
+  "student-projects-at-scale": [
+    { src: "/images/journal/ugam-campus.jpg", alt: "Ugam Campus engineering delivery" },
+    { src: "/images/projects/ugam-campus-projects.jpg", alt: "Ugam Campus student project builds" },
+  ],
+}
+
+function getPostScenes(post: JournalPost): ReadingScene[] {
+  if (BLOG_SCENES[post.slug]) return BLOG_SCENES[post.slug]
+  return [
+    {
+      src: post.image || "/images/journal/shipping-campuscast.jpg",
+      alt: `${post.title} — ${post.category} article by ${post.author}`,
+    },
+  ]
+}
+
+function getPostStats(post: JournalPost): ReadingStat[] {
+  const shortDate = post.date.replace(/,\s*\d{4}$/, "")
+  const year = post.date.match(/\d{4}$/)?.[0] || "2026"
+  return [
+    { value: post.readTime, label: "Read Time" },
+    { value: post.category, label: "Category" },
+    { value: shortDate, label: year },
+    { value: post.author.split(" ")[0] || "Yash", label: "Author", restOnly: true },
+  ]
+}
+
 export default function JournalClient() {
   const [active, setActive] = useState<Category>("All")
+  const router = useRouter()
 
   const filtered =
     active === "All"
@@ -108,63 +160,20 @@ export default function JournalClient() {
                 initial="hidden"
                 animate="visible"
                 variants={fadeUp}
-                className="group relative rounded-2xl border border-white/5 bg-[#111111] overflow-hidden
-                           hover:border-primary/25 transition-all duration-500
-                           hover:shadow-xl hover:shadow-primary/5 flex flex-col"
+                className="w-full"
               >
-                <Link href={`/blogs/${post.slug}`} scroll={true} className="flex flex-col h-full">
-                  {/* Cover Thumbnail */}
-                  <div className="relative h-52 w-full overflow-hidden bg-zinc-900">
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent z-10" />
-                    {post.image && (
-                      <Image
-                        src={post.image}
-                        alt={`${post.title} — ${post.category} article by ${post.author}`}
-                        fill
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                        loading={i < 3 ? "eager" : "lazy"}
-                      />
-                    )}
-
-                    {/* Category Badge */}
-                    <div className="absolute bottom-4 left-4 z-20">
-                      <span
-                        className={`px-2.5 py-1 rounded-full text-xs border backdrop-blur-md font-medium ${CATEGORY_COLORS[post.category]}`}
-                      >
-                        {post.category}
-                      </span>
-                    </div>
-
-                    {/* Read Time Badge */}
-                    <div className="absolute top-4 right-4 z-20">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono bg-black/60 backdrop-blur-md border border-white/10 text-white/80">
-                        <Clock className="w-3 h-3" />
-                        {post.readTime}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Card Content */}
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <p className="text-xs font-mono text-muted-foreground/70 mb-2">
-                        {post.date}
-                      </p>
-                      <h2 className="text-xl font-bold text-white leading-snug mb-3 group-hover:text-primary transition-colors duration-200 line-clamp-2">
-                        {post.title}
-                      </h2>
-                      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-5">
-                        {post.excerpt}
-                      </p>
-                    </div>
-
-                    <span className="inline-flex items-center gap-2 text-sm font-medium text-primary group-hover:underline mt-auto">
-                      Read article
-                      <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-                    </span>
-                  </div>
-                </Link>
+                <ReadingMorphCard
+                  title={post.title}
+                  author={`${post.category} · by ${post.author}`}
+                  synopsis={post.excerpt}
+                  stats={getPostStats(post)}
+                  scenes={getPostScenes(post)}
+                  resumeLabel="Read Article"
+                  onResume={() => router.push(`/blogs/${post.slug}`)}
+                  width="100%"
+                  height="500px"
+                  fontHref={null}
+                />
               </motion.div>
             ))}
           </motion.div>
